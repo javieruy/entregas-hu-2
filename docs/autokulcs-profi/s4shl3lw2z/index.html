@@ -1,29 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>A hozzáférésed · Autókulcs Profi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Autókulcs Profi</title>
+
 <style>
-  html, body { margin:0; background:#0a0515; color:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .wrap { max-width:560px; margin:0 auto; padding:64px 20px; text-align:center; }
-  .badge { display:inline-block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; border:1px solid #2c1d4a; color:#00faff; padding:6px 12px; border-radius:99px; }
-  h1 { font-size:26px; line-height:1.25; margin:18px 0 10px; }
-  p { font-size:17px; line-height:1.55; color:#c9c3d9; }
-  .card { background:#150a28; border:1px solid #2c1d4a; border-radius:16px; padding:18px 20px; margin-top:28px; }
-  .card strong { color:#fff; }
-</style>
+/* HUB DE ENTREGA: la única URL que recibe el comprador. Sin OTOs, sin contactos, noindex. */
+:root{--bg:#0a0515;--paper:#150a28;--ink:#ffffff;--ink-soft:#c9c3d9;--accent:#00faff;--accent-dark:#00843f;--line:#2c1d4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:'system-ui',-apple-system,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Georgia',Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,var(--accent-dark),var(--accent));color:var(--paper);padding:48px 0 64px;text-align:center}
+.hero .kicker{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,6vw,48px);margin-bottom:10px}
+.hero p{font-size:18px;opacity:.93;max-width:640px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.core{position:relative;margin:-36px auto 36px;background:var(--paper);border:2px solid var(--accent);border-radius:20px;padding:26px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.core img{width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.18);display:block}
+.core .ph{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,var(--accent),var(--accent-dark))}
+.tag{display:inline-block;background:var(--accent);color:var(--paper);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.core h2{font-size:clamp(22px,4vw,32px);margin-bottom:8px}
+.core p{color:var(--ink-soft);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:12px;background:var(--accent);color:var(--paper);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 0 var(--accent-dark)}
+.btn:hover{filter:brightness(1.05)}
+.sec{margin:0 0 40px}
+.sec h2{font-size:clamp(22px,4vw,30px);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .n{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:19px}
+.card p{color:var(--ink-soft);font-size:15px;flex:1}
+.card .go{font-weight:800;color:var(--accent-dark)}
+.card .btn{width:100%;min-height:46px;padding:10px 16px;font-size:16px}
+.acciones{display:inline-flex;flex-direction:column;align-items:stretch}
+.card .acciones{display:flex}
+.ver{display:block;margin-top:10px;font-weight:800;color:var(--accent-dark);text-decoration:none;text-align:center}
+.card .ver{margin-top:8px}
+.pasos{counter-reset:p;list-style:none;display:grid;gap:10px}
+.pasos li{counter-increment:p;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;position:relative}
+.pasos li::before{content:counter(p);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:800;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;color:var(--ink-soft);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){.core{grid-template-columns:1fr;text-align:center;padding:20px}.core img,.core .ph{max-width:170px;margin:0 auto}.btn{width:100%}.acciones{display:flex}}
+body,h1,h2,h3,.btn{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.btn{background:#00d26a;color:#000;box-shadow:0 4px 0 #00843f}.card .btn{color:#000}.ver,.acciones .ver{color:#00faff}</style>
 </head>
 <body>
+<header class="hero">
   <div class="wrap">
-    <span class="badge">Sikeres vásárlás</span>
-    <h1>Autókulcs Profi · A Nulláról az Autókulcs-szakértőig · 135 Illusztrált Kártya + 4 Bónusz</h1>
-    <p>Köszönjük! Az anyagod már majdnem kész. A fájljaid ezen az oldalon fognak megjelenni.</p>
-    <div class="card">
-      <p><strong>Mentsd el ezt a linket</strong></p>
-      <p>Az oldal címe nem változik. Térj vissza ide, hogy letöltsd az anyagaidat.</p>
-    </div>
+    <span class="kicker">A hozzáférésed: Autókulcs Profi</span>
+    <h1>Autókulcs Profi</h1>
+    <p>Jövedelmező szakma ma: légy autókulcs-szakértő, akkor is, ha nem értesz az autókhoz. A 135 illusztrált kártyád és a 4 bónuszod PDF-fájlokban vár: töltsd le őket, nyomtasd ki, amire szükséged van, és tedd a szerszámosládádba.</p>
+    <div class="stats"><span>135 illusztrált kártya</span><span>9 modul</span><span>4 bónusz a csomagban</span><span>Örökös hozzáférés</span></div>
   </div>
+</header>
+<main class="wrap">
+  <section class="core"><img src="../../autokulcs-profi/h7q2mzd4kc/portada.jpg" alt="Autókulcs Profi"><div><span class="tag">Fő termék</span><h2>Autókulcs Profi</h2><p>135 illusztrált műszaki kártya 9 modulban: a modern autókulcstól a kódoláson, a klónozáson, a diagnosztikán és a javításon át a jogszerű munkáig, valamint gyakorlati útmutató a felszerelésről, az autókról és a programozókészülékről. Nyomtatáshoz vagy telefonon olvasáshoz.</p><div class="acciones"><a class="btn" href="../../autokulcs-profi/h7q2mzd4kc/autokulcs-profi.pdf" download>⬇ PDF letöltése</a><a class="ver" href="../../autokulcs-profi/h7q2mzd4kc/">Megnyitás →</a></div></div></section>
+  <section class="sec"><h2>A bónuszaid</h2><div class="grid"><div class="card"><img class="mini" src="tapa-bonus1-480.webp" alt="50 Kezdő Hiba az Autókulcsoknál" loading="lazy"><span class="n">Bónusz 1</span><h3>50 Kezdő Hiba az Autókulcsoknál</h3><p>50 elkerülendő hiba 8 részben: a munka előtti ellenőrzésektől a biztonságig és a jogi kérdésekig.</p><div class="acciones"><a class="btn" href="../../autokulcs-profi/u3nfa8x5tw/bonusz-1-50-kezdo-hiba.pdf" download>⬇ PDF letöltése</a><a class="ver" href="../../autokulcs-profi/u3nfa8x5tw/" target="_blank" rel="noopener">Megnyitás →</a></div></div><div class="card"><img class="mini" src="tapa-bonus2-480.webp" alt="Műhelyi Ellenőrzőlista-csomag" loading="lazy"><span class="n">Bónusz 2</span><h3>Műhelyi Ellenőrzőlista-csomag</h3><p>Nyomtatható ellenőrzőlisták a munka minden szakaszához, valamint munkalap és munkanyilvántartás.</p><div class="acciones"><a class="btn" href="../../autokulcs-profi/b9kv4rj2pe/bonusz-2-ellenorzolistak.pdf" download>⬇ PDF letöltése</a><a class="ver" href="../../autokulcs-profi/b9kv4rj2pe/" target="_blank" rel="noopener">Megnyitás →</a></div></div><div class="card"><img class="mini" src="tapa-bonus3-480.webp" alt="Árazási és Árajánlat-készítési Útmutató" loading="lazy"><span class="n">Bónusz 3</span><h3>Árazási és Árajánlat-készítési Útmutató</h3><p>Hogyan számold ki az árat, írj árajánlatot, készítsd elő a számla adatait, kérj előleget, és mit válaszolj, ha az ügyfél drágának tartja.</p><div class="acciones"><a class="btn" href="../../autokulcs-profi/m5ty7cw3ha/bonusz-3-arak-es-arajanlatok.pdf" download>⬇ PDF letöltése</a><a class="ver" href="../../autokulcs-profi/m5ty7cw3ha/" target="_blank" rel="noopener">Megnyitás →</a></div></div><div class="card"><img class="mini" src="tapa-bonus4-480.webp" alt="Így Szerezd Meg az Első Ügyfeleidet" loading="lazy"><span class="n">Bónusz 4</span><h3>Így Szerezd Meg az Első Ügyfeleidet</h3><p>Hogyan ismerjenek meg a környékeden, hogyan keresd fel az autószervizeket, gyűjts véleményeket, csináld végig az első 10 munkát, és tartsd magad a 30 napos tervhez.</p><div class="acciones"><a class="btn" href="../../autokulcs-profi/g2xd6sn8ry/bonusz-4-elso-ugyfelek.pdf" download>⬇ PDF letöltése</a><a class="ver" href="../../autokulcs-profi/g2xd6sn8ry/" target="_blank" rel="noopener">Megnyitás →</a></div></div></div></section>
+  <section class="sec"><h2>Következő lépés: itt kezdd</h2><ol class="pasos"><li>Töltsd le számítógépre vagy telefonra az Autókulcs Profi fájlt és a 4 bónuszt.</li><li>Kezdd az 1. modullal: egy-egy kártyát néhány perc alatt elolvasol.</li><li>Az első munkád előtt olvasd el a jogszerű és etikus munkáról szóló 8. modult és a „Műhelyi Ellenőrzőlista-csomag” bónuszt.</li><li>Nyomtasd ki a szükséges kártyákat és ellenőrzőlistákat, és tedd őket a szerszámosládádba.</li><li>Mentsd el ezt a linket: a hozzáférésed örökös.</li></ol></section>
+  <p class="foot">Kizárólag személyes használatra. A megosztás és a továbbértékesítés tilos.</p>
+</main>
 </body>
 </html>
